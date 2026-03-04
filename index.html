@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Love Heart 🌍❤️</title>
+    <style>
+        :root {
+            --pink: #ea80b0;
+            --glow: #ff4d6d;
+        }
+
+        body {
+            margin: 0;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* --- Хөдөлдөг Зүрхний Хэсэг --- */
+        .heart-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            transform-style: preserve-3d;
+            animation: rotateHeart 15s infinite linear;
+        }
+
+        @keyframes rotateHeart {
+            0% { transform: rotateY(0deg) rotateX(5deg); }
+            100% { transform: rotateY(360deg) rotateX(5deg); }
+        }
+
+        .love-text {
+            position: absolute;
+            color: var(--pink);
+            font-size: 13px;
+            font-weight: 600;
+            text-shadow: 0 0 10px var(--glow), 0 0 5px #fff;
+            white-space: nowrap;
+            transition: 0.3s;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* Голд нь байгаа гэрэлтэлт */
+        .core-glow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--glow);
+            box-shadow: 0 0 100px 50px var(--glow);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="core-glow"></div>
+    <div class="heart-container" id="heart"></div>
+
+    <script>
+        const heartContainer = document.getElementById('heart');
+        
+        // Олон орны хэл дээрх "Би чамд хайртай"
+        const lovePhrases = [
+            "Би чамд хайртай", "I Love You", "Je t'aime", "Te amo", 
+            "Ich liebe dich", "Ti amo", "Я тебя люблю", "Saranghae", 
+            "Aishiteru", "Wo ai ni", "S'agapo", "Mahal kita", 
+            " Seni seviyorum", "Eu te amo", "Jag älskar dig", "Aku cinta kamu"
+        ];
+
+        const totalItems = 60; // Илүү өтгөн зүрх
+
+        for (let i = 0; i < totalItems; i++) {
+            const span = document.createElement('span');
+            span.className = 'love-text';
+            
+            // Жагсаалтаас хэлнүүдийг дарааллаар нь авах
+            span.innerText = lovePhrases[i % lovePhrases.length];
+            
+            // Зүрхний математик томьёо
+            const t = (i / totalItems) * Math.PI * 2;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            
+            // Байршил (Масштаб 10-аар үржүүлэв)
+            span.style.left = (175 + x * 10) + 'px';
+            span.style.top = (150 + y * 10) + 'px';
+            
+            // Давхар эффект
+            span.style.animationDelay = (Math.random() * 3) + 's';
+            
+            heartContainer.appendChild(span);
+        }
+    </script>
+</body>
+</html>
